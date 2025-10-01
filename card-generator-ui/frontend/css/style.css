@@ -1,0 +1,631 @@
+/* 全域樣式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft JhengHei', '微軟正黑體', sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 標題列 */
+.header {
+    background: linear-gradient(135deg, #2196F3, #0288D1);
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-icon {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background 0.3s;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 主要內容區 */
+.main-container {
+    display: grid;
+    grid-template-columns: 280px minmax(200px, 0.5fr) 320px;  /* 中間區最小寬度 200px */
+    gap: 15px;
+    padding: 15px;
+    flex: 1;
+    overflow: hidden;
+    height: calc(100vh - 55px);  /* 扣除標題列高度 */
+}
+
+/* 左側面板 */
+.sidebar {
+    background: white;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;  /* 確保高度符合 grid 分配 */
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+.filter-box {
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px 0;
+    font-weight: bold;
+    user-select: none;
+}
+
+.filter-header:hover {
+    color: #2196F3;
+}
+
+.toggle-icon {
+    transition: transform 0.3s;
+    font-size: 12px;
+}
+
+.toggle-icon.collapsed {
+    transform: rotate(-90deg);
+}
+
+.filter-content {
+    max-height: 100px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.filter-content.collapsed {
+    max-height: 0;
+}
+
+.filter-content label {
+    display: block;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+.selection-controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.selection-count {
+    margin-left: auto;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.fish-list {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: 10px;
+    max-height: 460px;  /* 限制高度為 5 個魚種項目 (92px × 5) */
+}
+
+/* 左側魚種清單捲軸樣式 */
+.fish-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.fish-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.fish-list::-webkit-scrollbar-thumb {
+    background: #2196F3;
+    border-radius: 4px;
+}
+
+.fish-list::-webkit-scrollbar-thumb:hover {
+    background: #0288D1;
+}
+
+.fish-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.fish-item:hover {
+    background-color: #f5f5f5;
+    border-color: #2196F3;
+}
+
+.fish-item.selected {
+    background-color: #e3f2fd;
+    border-color: #2196F3;
+}
+
+.fish-number {
+    min-width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2196F3, #0288D1);
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 12px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.fish-item input[type="checkbox"] {
+    margin-right: 8px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.fish-thumbnail {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 12px;
+}
+
+.fish-info {
+    flex: 1;
+}
+
+.fish-name {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.fish-category {
+    font-size: 12px;
+    color: #666;
+}
+
+.fish-category.native {
+    color: #2196F3;
+}
+
+.fish-category.alien {
+    color: #FF9800;
+}
+
+/* 中間預覽區 */
+.preview-area {
+    background: white;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 30px - 55px - 30px);  /* 視窗高度 - 30px - 55px - 30px */
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.preview-canvas-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;  /* 改為對齊頂部 */
+    overflow: auto;
+    background: #fafafa;
+    border-radius: 5px;
+    padding: 20px;
+    position: relative;
+    cursor: grab;
+}
+
+.preview-canvas-container:active {
+    cursor: grabbing;
+}
+
+#previewCanvas {
+    border: 1px solid #ddd;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transform-origin: center center;
+    transition: transform 0.2s ease;
+}
+
+.preview-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #e0e0e0;
+    flex-wrap: wrap;
+}
+
+.zoom-controls,
+.action-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.zoom-level {
+    font-weight: bold;
+    color: #2196F3;
+    padding: 0 10px;
+    min-width: 50px;
+    text-align: center;
+}
+
+.btn-nav {
+    background: #2196F3;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.btn-nav:hover {
+    background: #1976D2;
+}
+
+.btn-nav:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* 右側設定面板 */
+.settings-panel {
+    background: white;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;  /* 重要：啟用垂直捲軸 */
+    overflow-x: hidden;
+    height: 100%;  /* 確保高度符合 grid 分配 */
+}
+
+/* 捲軸樣式美化 */
+.settings-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.settings-panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.settings-panel::-webkit-scrollbar-thumb {
+    background: #2196F3;
+    border-radius: 4px;
+}
+
+.settings-panel::-webkit-scrollbar-thumb:hover {
+    background: #0288D1;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    color: #666;
+    transition: all 0.3s;
+}
+
+.tab:hover {
+    color: #2196F3;
+}
+
+.tab.active {
+    color: #2196F3;
+    border-bottom: 3px solid #2196F3;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    color: #555;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"] {
+    width: 100%;
+    padding: 7px;
+    border: 2px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="number"]:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+.form-group input[type="range"] {
+    width: 100%;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    color: #999;
+    font-size: 12px;
+}
+
+.photo-preview {
+    width: 100%;
+    height: 200px;
+    background: #f5f5f5;
+    border: 2px dashed #ddd;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.photo-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.photo-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.photo-option {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border: 3px solid #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.photo-option:hover {
+    border-color: #2196F3;
+    transform: scale(1.05);
+}
+
+.photo-option.selected {
+    border-color: #2196F3;
+    box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+}
+
+.photo-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-option .photo-index {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* 按鈕樣式 */
+.btn-primary {
+    background: #2196F3;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: #1976D2;
+}
+
+.btn-secondary {
+    background: #FF9800;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #F57C00;
+}
+
+.btn-sm {
+    background: #e0e0e0;
+    color: #333;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.btn-sm:hover {
+    background: #d0d0d0;
+}
+
+.btn-sm.active {
+    background: #2196F3;
+    color: white;
+}
+
+/* 右側操作按鈕區 */
+.action-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 3px solid #e0e0e0;
+}
+
+.action-section h3 {
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.btn-full {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 35px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 15px;
+    border: 2px solid #e0e0e0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2196F3, #0288D1);
+    width: 0%;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    white-space: nowrap;
+}
+
+/* 載入動畫 */
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+/* 響應式設計 */
+@media (max-width: 1600px) {
+    .main-container {
+        grid-template-columns: 280px 1fr 320px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .main-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    .sidebar,
+    .settings-panel {
+        max-height: 400px;
+    }
+}

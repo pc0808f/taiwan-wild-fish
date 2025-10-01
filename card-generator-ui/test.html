@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>API 測試</title>
+</head>
+<body>
+    <h1>API 測試</h1>
+    <button onclick="testAPI()">測試 API</button>
+    <pre id="result"></pre>
+
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+
+            try {
+                result.textContent = '載入中...';
+
+                const response = await fetch('/api/fishes');
+                const data = await response.json();
+
+                result.textContent = JSON.stringify(data, null, 2);
+
+                console.log('Success:', data.success);
+                console.log('Total:', data.total);
+                console.log('Data length:', data.data ? data.data.length : 0);
+
+            } catch (error) {
+                result.textContent = 'Error: ' + error.message;
+                console.error('Error:', error);
+            }
+        }
+
+        // 自動測試
+        window.onload = () => {
+            testAPI();
+        };
+    </script>
+</body>
+</html>

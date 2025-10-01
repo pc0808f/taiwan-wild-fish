@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# 輸出檔案
+card-generator-ui/backend/output/
+card-generator-ui/output/
+*.png
+*.jpg
+*.pdf
+
+# 測試檔案
+test_*.py
+*_test.py
+*.backup
+test_*.json
+*.json
+
+# Notion 資料夾與文件
+notion/
+Notion*.md
+compare_notion_data.py
+generate_notion_data.py
+check_notion_status.py
+generate_update_report.py
+
+# 舊版腳本
+generate_card.py
+generate_card_v2.py
+generate_qrcode.py
+
+# 臨時檔案
+nul
+photo_sources.txt
+*.csv
+
+# 專案規劃文件
+TODO_*.md
+平台評估報告_*.md
+規格書_*.md
+重新上傳照片清單.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐟 台灣野生魚種卡片生成器</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- 標題列 -->
+    <header class="header">
+        <h1>🐟 台灣野生魚種卡片生成器</h1>
+        <div class="header-actions">
+            <button id="helpBtn" class="btn-icon" title="說明">❓</button>
+            <button id="settingsBtn" class="btn-icon" title="設定">⚙️</button>
+        </div>
+    </header>
+
+    <!-- 主要內容 -->
+    <main class="main-container">
+        <!-- 左側面板：魚種清單 -->
+        <aside class="sidebar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 搜尋魚種..." />
+            </div>
+
+            <div class="filter-box">
+                <div class="filter-header" onclick="toggleFilter()">
+                    <span>篩選</span>
+                    <span id="filterToggleIcon" class="toggle-icon">▼</span>
+                </div>
+                <div id="filterContent" class="filter-content">
+                    <label><input type="checkbox" id="filterNative" checked> 原生種</label>
+                    <label><input type="checkbox" id="filterAlien" checked> 外來種</label>
+                </div>
+            </div>
+
+            <div class="selection-controls">
+                <button id="selectAllBtn" class="btn-sm">全選</button>
+                <button id="clearAllBtn" class="btn-sm">清除</button>
+                <button id="invertBtn" class="btn-sm">反選</button>
+                <span id="selectionCount" class="selection-count">已選：0 / 0</span>
+            </div>
+
+            <div id="fishList" class="fish-list">
+                <!-- 魚種清單將由 JavaScript 動態生成 -->
+                <div class="loading">載入中...</div>
+            </div>
+        </aside>
+
+        <!-- 中間預覽區 -->
+        <section class="preview-area">
+            <div class="preview-header">
+                <button id="prevBtn" class="btn-nav">←</button>
+                <span id="previewTitle">請選擇魚種</span>
+                <span id="previewIndex">0/0</span>
+                <button id="nextBtn" class="btn-nav">→</button>
+            </div>
+
+            <div class="preview-canvas-container" id="canvasContainer">
+                <canvas id="previewCanvas" width="630" height="880"></canvas>
+            </div>
+
+            <div class="preview-controls">
+                <div class="zoom-controls">
+                    <button id="zoomOutBtn" class="btn-sm">🔍-</button>
+                    <button id="zoomInBtn" class="btn-sm">🔍+</button>
+                    <button id="fitBtn" class="btn-sm active">適應視窗</button>
+                    <button id="zoom100Btn" class="btn-sm">100%</button>
+                    <span id="zoomLevel" class="zoom-level">50%</span>
+                </div>
+                <div class="action-controls">
+                    <button id="resetBtn" class="btn-sm">🔄 重置</button>
+                    <button id="saveOneBtn" class="btn-sm">💾 儲存此張</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右側設定區 -->
+        <aside class="settings-panel">
+            <div class="tabs">
+                <button class="tab active" data-tab="basic">基本</button>
+                <button class="tab" data-tab="style">樣式</button>
+                <button class="tab" data-tab="photo">照片</button>
+            </div>
+
+            <!-- 基本設定 -->
+            <div class="tab-content active" id="basicTab">
+                <div class="form-group">
+                    <label>QR Code 連結：</label>
+                    <input type="text" id="qrUrl" value="https://notion.so/fish?id={fish_id}" />
+                    <small>💡 使用 {fish_id} 代表編號</small>
+                </div>
+
+                <div class="form-group">
+                    <label>卡片尺寸：</label>
+                    <label><input type="radio" name="cardSize" value="standard" checked> 標準 (63x88mm)</label>
+                    <label><input type="radio" name="cardSize" value="large"> 大卡 (88x125mm)</label>
+                </div>
+
+                <div class="form-group">
+                    <label>解析度 (DPI)：</label>
+                    <input type="number" id="dpi" value="300" min="150" max="600" />
+                </div>
+
+                <div class="form-group">
+                    <label>配色方案：</label>
+                    <label><input type="radio" name="colorScheme" value="category" checked> 依分類（原生/外來）</label>
+                    <label><input type="radio" name="colorScheme" value="blue"> 統一藍色</label>
+                    <label><input type="radio" name="colorScheme" value="custom"> 自訂</label>
+                </div>
+            </div>
+
+            <!-- 樣式設定 -->
+            <div class="tab-content" id="styleTab">
+                <div class="form-group">
+                    <label>標題大小（魚種名稱）：</label>
+                    <input type="range" id="titleSize" min="48" max="80" value="64" />
+                    <span id="titleSizeValue">64pt</span>
+                </div>
+
+                <div class="form-group">
+                    <label>內容大小（學名別名）：</label>
+                    <input type="range" id="contentSize" min="24" max="48" value="36" />
+                    <span id="contentSizeValue">36pt</span>
+                </div>
+
+                <div class="form-group">
+                    <label>QR Code 大小：</label>
+                    <input type="range" id="qrSize" min="100" max="200" value="150" />
+                    <span id="qrSizeValue">150px</span>
+                </div>
+
+                <div class="form-group">
+                    <label>照片縮放：</label>
+                    <input type="range" id="photoScale" min="50" max="150" value="100" />
+                    <span id="photoScaleValue">100%</span>
+                </div>
+            </div>
+
+            <!-- 照片設定 -->
+            <div class="tab-content" id="photoTab">
+                <div class="form-group">
+                    <label>當前照片：</label>
+                    <div id="currentPhotoPreview" class="photo-preview">
+                        <p>請先選擇魚種</p>
+                    </div>
+                </div>
+
+                <div class="form-group" id="photoSelectGroup" style="display: none;">
+                    <label>選擇照片：<span id="photoCount"></span></label>
+                    <div id="photoSelector" class="photo-selector">
+                        <!-- 照片選擇器將由 JavaScript 動態生成 -->
+                    </div>
+                </div>
+
+                <button id="uploadPhotoBtn" class="btn-secondary" style="display: none;">📤 上傳新照片</button>
+                <button id="resetPhotoBtn" class="btn-secondary" style="display: none;">🔄 恢復原始照片</button>
+            </div>
+
+            <!-- 操作按鈕區 -->
+            <div class="action-section">
+                <h3>🎨 卡片生成</h3>
+
+                <button id="generateBtn" class="btn-primary btn-full">
+                    生成選中的卡片 (<span id="generateCount">0</span>張)
+                </button>
+
+                <button id="generatePdfBtn" class="btn-secondary btn-full">
+                    📄 生成列印PDF
+                </button>
+
+                <button id="openOutputBtn" class="btn-secondary btn-full">
+                    📂 開啟輸出資料夾
+                </button>
+
+                <div id="progressBar" class="progress-bar" style="display: none;">
+                    <div class="progress-fill"></div>
+                    <span class="progress-text">準備中...</span>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- 載入 JavaScript -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
